@@ -253,6 +253,16 @@ Quatro correções, todas rodadas de ponta a ponta e publicadas em `docs/`:
   sinal por zona de residência (zona provável do cartão pelo `hash_anonimizado`) em vez de zona de embarque; oferta
   medida pelas partidas nas paradas da zona (GTFS) em vez das linhas que a cruzam.
 
+### 11. ~~Dia útil × sábado × domingo, cada um por si (sem o Sinal)~~ — feito em 08/12/2026, sem commit
+
+Passo atrás pedido para a reunião de 09/12: cada tipo de dia pela própria variação 2023 → 2024, por zona e por grupo
+de lote, **sem o indicador Sinal Tarifa Zero**, para ver o que a diferença domingo − útil esconde. Notebook
+`05_tipo_dia/compara_tipo_dia_zona_grupo.ipynb`, página `docs/tipo_dia.html` (no menu do site), mapa
+`docs/mapa_tipo_dia_zona.html`. Achados: na semana típica da cidade (+3,2%) o dia útil contribui 1,7 p.p. e o
+domingo 1,4; 101 de 322 zonas perderam embarques na semana; a Articulação Regional cresceu também no dia útil
+(+4,3%); a Distribuição Local só no domingo. Aberto: Vila Helena (−37% em todos os dias) e as trocas locais de
+linhas entre grupos (Vila Miranda, Cidade Tiradentes) não foram verificadas.
+
 ## Riscos permanentes a sinalizar em qualquer publicação
 
 1. Capacidade nominal por tecnologia é aproximação pública, não valor oficial certificado — é essa

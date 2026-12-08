@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia útil, sábado e domingo, cada um por si — Tarifa Zero SPTrans</title>
+<meta name="description" content="Variação dos embarques de ônibus em São Paulo de 2023 para 2024 em cada tipo de dia, medida separadamente, por zona OD e por grupo de lote da linha.">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="interno">
+    <h1>Dia útil, sábado e domingo, cada um por si</h1>
+    <p class="subtitulo">O que mudou em cada tipo de dia de 2023 para 2024, por zona de embarque e por grupo de lote da linha. Bilhetagem, abril, maio, setembro e outubro.</p>
+  </div>
+</header>
+
+<nav class="principal">
+  <div class="interno">
+    <a href="index.html">Resultados</a>
+    <a href="mapas.html">Mapas interativos</a>
+    <a href="tipo_dia.html" class="ativo">Dia útil × sábado × domingo</a>
+    <a href="metodologia.html">Metodologia e ressalvas</a>
+    <a href="https://github.com/gilandrade/tarifa_zero_sptrans" target="_blank" rel="noopener">Código</a>
+  </div>
+</nav>
+
+<div class="pagina">
+
+<details class="indice" id="indice" open>
+  <summary>Índice</summary>
+  <nav aria-label="Índice desta página"><ul></ul></nav>
+</details>
+
+<main>
+
+<!-- ================= 1. POR QUE ================= -->
+<h2 id="por-que">1. Por que esta página</h2>
+
+<p>
+  O relatório de <a href="index.html">resultados</a> lê a política por uma diferença: quanto o domingo cresceu
+  <em>a mais</em> que o dia útil. Uma diferença junta duas coisas num número só. Se o dia útil caiu numa zona, a
+  diferença aumenta sem que o domingo tenha crescido mais; se o dia útil subiu junto, ela diminui mesmo com o
+  domingo crescendo. O sábado fica de fora, e a escala relativa esconde onde está o volume.
+</p>
+<p>
+  Aqui nada é subtraído de nada. <strong>Cada tipo de dia aparece com a própria variação</strong>, de 2023 para
+  2024, em porcentagem e em embarques por dia, lado a lado, na cidade, em cada zona de embarque e em cada grupo de
+  lote da linha (Estrutural, Articulação Regional, Distribuição Local).
+</p>
+
+<div class="numeros">
+  <div class="numero controle">
+    <span class="valor">+2,0%</span>
+    <span class="rotulo">embarques por dia útil, 2024 vs. 2023</span>
+  </div>
+  <div class="numero controle">
+    <span class="valor">+1,4%</span>
+    <span class="rotulo">embarques por sábado (pago)</span>
+  </div>
+  <div class="numero alta">
+    <span class="valor">+26,1%</span>
+    <span class="rotulo">embarques por domingo (tarifa zero)</span>
+  </div>
+  <div class="numero principal">
+    <span class="valor">+3,2%</span>
+    <span class="rotulo">embarques numa semana típica (5 úteis + sábado + domingo)</span>
+  </div>
+</div>
+
+<p>
+  Quatro leituras saem daqui e não aparecem quando se olha só a diferença:
+</p>
+<ul>
+  <li><strong>Na semana, o dia útil pesa mais que o domingo.</strong> Dos +3,2% da semana típica da cidade,
+    1,7 p.p. vêm do dia útil e 1,4 p.p. do domingo. Um crescimento de 26% no domingo vale menos, em embarques,
+    que um de 2% no dia útil.</li>
+  <li><strong>O dia útil varia muito de zona para zona.</strong> Metade das zonas fica entre −2,6% e +4,6%, mas
+    29 caem mais de 5% e 75 sobem mais de 5%. <strong>101 das 322 zonas perderam embarques na semana</strong>,
+    mesmo com o domingo crescendo em quase todas.</li>
+  <li><strong>O sábado anda com o dia útil, não com o domingo.</strong> Entre zonas, a variação do sábado tem
+    correlação 0,86 com a do dia útil e 0,60 com a do domingo.</li>
+  <li><strong>Os grupos de lote contam histórias diferentes.</strong> A Articulação Regional cresceu também no dia
+    útil (+4,3%) e responde por 54% do ganho de dia útil da cidade, com 25% do volume. A Distribuição Local ficou
+    parada nos dias pagos (+0,5% e +0,7%), e quase todo o seu ganho semanal veio do domingo.</li>
+</ul>
+
+<div class="caixa metodo">
+  <h3>Como os números foram calculados</h3>
+  <p>
+    Bilhetagem de abril, maio, setembro e outubro de 2023 e 2024, a única fonte com a zona de embarque. Só
+    embarques com linha de ônibus municipal (sem os registros sem <code>linha_blt</code>). Cada número é uma
+    <strong>média por dia</strong>: média dentro de cada mês, depois média dos quatro meses, porque a entrega tem
+    menos dias em 2024 (64 dias úteis contra 78, 11 sábados contra 17, 11 domingos contra 15). Feriados, pontes,
+    dias atípicos e os dias com entrega truncada estão fora (<a href="metodologia.html#calendario">calendário</a>).
+  </p>
+  <p>
+    <strong>Semana típica</strong> = 5 × embarques por dia útil + sábado + domingo. A <strong>contribuição</strong>
+    de cada tipo de dia é o seu peso na semana vezes a variação em embarques por dia, dividido pela semana de 2023:
+    as três somam exatamente a variação da semana. Zonas: as 322 do município de São Paulo acima do percentil 5 do
+    dia médio de 2023, como no resto do relatório. Grupo de lote: o grupo dominante da linha em 2023–2024.
+  </p>
+</div>
+
+<div class="caixa alerta">
+  <h3>A bilhetagem fica abaixo da série oficial</h3>
+  <p>
+    Nas mesmas datas, a série oficial de passageiros transportados dá +32,0% no domingo e +4,9% no dia útil; a
+    bilhetagem, +26,1% e +2,0% (<a href="index.html#resumo">resultados</a>). Os níveis desta página são, portanto,
+    conservadores nos dois tipos de dia. Ela é usada aqui porque só ela tem a zona de embarque.
+  </p>
+</div>
+
+<!-- ================= 2. CIDADE E GRUPOS ================= -->
+<h2 id="cidade">2. Na cidade e por grupo de lote</h2>
+
+<div class="quadro-tabela" data-tabela="tipo_dia_niveis"></div>
+<p class="legenda-tabela">Embarques por dia, em milhares. "Total" = todas as linhas com código; os grupos somam um pouco menos (0,005% dos embarques são de linhas sem grupo).</p>
+
+<div class="quadro-tabela" data-tabela="tipo_dia_variacao"></div>
+<p class="legenda-tabela">Variação 2023 → 2024 de cada tipo de dia, em % e em milhares de embarques por dia.</p>
+
+<figure>
+  <img src="img/tipo_dia_variacao_barras.png" alt="Barras da variação percentual de 2023 para 2024 no dia útil, no sábado e no domingo, para a cidade e para os três grupos de lote">
+  <figcaption>
+    Cada barra é a variação de um tipo de dia contra ele mesmo. O domingo sobe entre 20% e 33% em todos os grupos;
+    dia útil e sábado ficam entre 0,5% e 4,3%, e se movem juntos.
+  </figcaption>
+</figure>
+
+<p>
+  Em embarques, o domingo ganhou 593 mil por dia, o dia útil 141 mil e o sábado 57 mil. Mas há cinco dias úteis
+  numa semana. Por isso a conta que importa para o volume total é a da semana típica:
+</p>
+
+<div class="quadro-tabela" data-tabela="tipo_dia_semana"></div>
+<p class="legenda-tabela">
+  Variação da semana típica e quanto cada tipo de dia contribuiu para ela (as três contribuições somam a
+  variação). As duas últimas colunas são a parcela do domingo nos embarques da semana.
+</p>
+
+<figure>
+  <img src="img/tipo_dia_composicao_ganho.png" alt="Barras da contribuição do dia útil, do sábado e do domingo para a variação dos embarques da semana típica, na cidade e por grupo de lote, com um traço marcando a variação total da semana">
+  <figcaption>
+    De onde veio a variação da semana. Na cidade e no grupo Estrutural, dia útil e domingo contribuem quase o
+    mesmo. Na Articulação Regional, o dia útil contribui mais que o dobro do domingo. Na Distribuição Local, o
+    domingo responde por dois terços do pouco que a semana cresceu.
+  </figcaption>
+</figure>
+
+<p>
+  O domingo passou de 5,4% para 6,6% dos embarques da semana. A política mudou o perfil da semana, mas o
+  domingo continua sendo uma parte pequena do volume. O que acontece no dia útil decide se uma zona ou um grupo
+  ganhou ou perdeu passageiros.
+</p>
+
+<!-- ================= 3. TERRITÓRIO ================= -->
+<h2 id="territorio">3. Cada dia no território</h2>
+
+<figure>
+  <img src="img/tipo_dia_mapa_variacao_pct.png" alt="Três mapas das zonas de São Paulo com a variação percentual dos embarques no dia útil, no sábado e no domingo, na mesma escala de cores">
+  <figcaption>
+    Variação % de cada tipo de dia, na mesma escala: azul = alta, vermelho = queda, cinza = entre −5% e +5%. Zonas
+    fora da análise, hachuradas.
+  </figcaption>
+</figure>
+
+<p>
+  Na mesma escala, o domingo é azul em quase toda a cidade, mais escuro no centro e no extremo leste. Dia útil e
+  sábado ficam majoritariamente cinza, mas os dois mapas desenham <strong>as mesmas manchas</strong>: queda no
+  centro expandido do sudoeste (Jardins, Pamplona, Oscar Freire, Higienópolis, PUC), em Santo Amaro e no extremo
+  sul (Jardim Capela, Fazenda Itaim, Jardim Bom Clima), e alta em pontos do norte e do leste.
+</p>
+
+<div class="quadro-tabela" data-tabela="tipo_dia_zona_resumo"></div>
+<p class="legenda-tabela">
+  Distribuição da variação % entre zonas: percentis 5 e 95 e mediana, e quantas zonas tiveram queda (dia útil:
+  abaixo de −5%; semana: qualquer queda). Nos grupos, só as zonas com pelo menos 200 embarques por dia no domingo
+  de 2023 naquele grupo.
+</p>
+
+<figure>
+  <img src="img/tipo_dia_mapa_variacao_abs.png" alt="Três mapas das zonas de São Paulo com a variação absoluta dos embarques por dia no dia útil, no sábado e no domingo, na mesma escala">
+  <figcaption>
+    A mesma comparação em embarques por dia. Aqui as zonas grandes aparecem. O dia útil perde mais de 2.500
+    embarques por dia em 6 zonas (Santo Amaro, Fazenda Itaim, Jardim Capela, Parque Dom Pedro, Vila Helena,
+    Adventista) e ganha mais que isso em 26, de Capão Redondo (+8,4 mil) e Jardim Ângela a Lapa, Santana e
+    Tatuapé. É a mesma ordem de grandeza do ganho de domingo das zonas que mais ganharam (+11,5 mil em Jardim
+    Miriam e em Parque Dom Pedro, onde o dia útil caiu).
+  </figcaption>
+</figure>
+
+<!-- ================= 4. SEMANA ================= -->
+<h2 id="semana">4. A semana da zona</h2>
+
+<figure>
+  <img src="img/tipo_dia_mapa_semana.png" alt="Quatro mapas: variação percentual da semana típica por zona e a contribuição do dia útil, do sábado e do domingo para essa variação">
+  <figcaption>
+    À esquerda, a variação da semana típica de cada zona. Nos outros três, quanto cada tipo de dia contribuiu, em
+    pontos percentuais da semana. A contribuição do domingo é positiva e pequena em quase todas as zonas (mediana
+    +1,4 p.p.); a do dia útil vai de −6 a +9 p.p. (percentis 5 e 95) e decide o resultado da semana.
+  </figcaption>
+</figure>
+
+<p>
+  Em <strong>101 das 322 zonas a semana típica perdeu embarques</strong>. Em 96 delas o domingo cresceu mais de 5%
+  (mediana +21,8%), mas não o bastante para compensar o dia útil. Metade das zonas tem a semana entre −1,0% e
+  +6,1%.
+</p>
+
+<!-- ================= 5. COMBINAÇÕES ================= -->
+<h2 id="combinacoes">5. Onde os dias andaram para lados diferentes</h2>
+
+<p>
+  Cada dia foi classificado pela própria variação: <strong>queda</strong> (abaixo de −5%), <strong>estável</strong>
+  ou <strong>alta</strong> (acima de +5%). O domingo teve alta em 317 das 322 zonas, então o que separa as zonas é
+  o que fizeram os dias pagos. O mapa cruza dia útil e sábado e marca com contorno as zonas em que o domingo não
+  teve alta.
+</p>
+
+<figure>
+  <img src="img/tipo_dia_tipologia.png" alt="Mapa bivariado das zonas de São Paulo cruzando a direção da variação do dia útil e a do sábado, com contorno escuro nas cinco zonas em que o domingo não teve alta">
+  <figcaption>
+    Tons mais escuros: dia útil e sábado em alta; cinza-claro: os dois em queda; rosa: só o dia útil subiu;
+    verde-água: só o sábado subiu. Contorno escuro: domingo sem alta.
+  </figcaption>
+</figure>
+
+<div class="quadro-tabela" data-tabela="tipo_dia_tipologia"></div>
+<p class="legenda-tabela">
+  Zonas por direção do dia útil (linhas), com a direção do sábado e do domingo nessas zonas. A última coluna é a
+  parcela dessas zonas nos embarques de dia útil de 2023 do recorte.
+</p>
+
+<ul>
+  <li><strong>218 zonas (66% do volume de dia útil)</strong> tiveram o dia útil estável. Nelas, o crescimento do
+    domingo é quase todo o que mudou.</li>
+  <li><strong>75 zonas (28% do volume)</strong> tiveram o dia útil em alta, 53 delas também com o sábado em alta.
+    Ali a demanda cresceu em todos os dias.</li>
+  <li><strong>29 zonas (6% do volume)</strong> tiveram o dia útil em queda, 19 delas também com o sábado em queda.
+    Em 4 delas o domingo também não subiu. São as zonas listadas abaixo.</li>
+  <li>As <strong>5 zonas sem alta no domingo</strong> (Vila Helena, Fábrica Bandeirantes, Bororé, Santo Amaro,
+    Jardim Capela) perderam embarques em todos os dias. Vila Helena cai cerca de 37% em todos os tipos de dia,
+    o que sugere uma mudança de linha ou de atribuição de zona, não de demanda (não verificado).</li>
+</ul>
+
+<div class="quadro-tabela" data-tabela="tipo_dia_zonas_util_queda"></div>
+<p class="legenda-tabela">As 29 zonas com o dia útil em queda (abaixo de −5%), da maior queda para a menor.</p>
+
+<p>
+  O corte de ±5% foi testado: com ±3%, 68 zonas têm o dia útil em queda e 109 em alta; com ±10%, 7 e 19. O
+  desenho espacial é o mesmo; muda só quantas zonas passam do corte.
+</p>
+
+<!-- ================= 6. GRUPOS ================= -->
+<h2 id="grupos">6. No território, por grupo de lote</h2>
+
+<p>
+  Embarques numa zona em linhas de cada grupo. Só entram as zonas com pelo menos 200 embarques por dia no domingo
+  de 2023 naquele grupo, a menor das células: ficam 287 zonas no Estrutural, 280 na Articulação Regional e 243 na
+  Distribuição Local.
+</p>
+
+<figure>
+  <img src="img/tipo_dia_mapa_variacao_pct_grupo.png" alt="Nove mapas das zonas de São Paulo: variação percentual do dia útil, do sábado e do domingo para cada um dos três grupos de lote">
+  <figcaption>Variação % por grupo de lote (linhas) e tipo de dia (colunas), na mesma escala dos mapas da seção 3.</figcaption>
+</figure>
+
+<figure>
+  <img src="img/tipo_dia_mapa_variacao_abs_grupo.png" alt="Nove mapas das zonas de São Paulo: variação absoluta dos embarques por dia no dia útil, no sábado e no domingo, para cada grupo de lote">
+  <figcaption>A mesma grade em embarques por dia.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Distribuição Local</strong>: perde embarques no dia útil e no sábado em uma faixa do sudoeste e do
+    sul (Santo Amaro, Adventista, Fazenda Itaim, Jardim Bom Clima, Jardim Jussara) e ganha no norte. É o grupo com
+    mais zonas de dia útil em queda (52 de 243) e com mais zonas em que nem o domingo subiu (28).</li>
+  <li><strong>Articulação Regional</strong>: dia útil em alta em boa parte do norte, do oeste e do leste (106
+    das 280 zonas), o que explica a maior variação da semana entre os grupos (+5,5%).</li>
+  <li><strong>Estrutural</strong>: dia útil e sábado estáveis na maior parte das zonas; o domingo cresce mais de
+    40% em boa parte do centro, do nordeste e do leste, e menos no sudoeste e no extremo sul.</li>
+  <li>Entre zonas, a variação do dia útil de um grupo quase não se relaciona com a de outro (correlação 0,08
+    entre Estrutural e Distribuição Local). Ou seja, em geral não é uma linha trocando de grupo. As exceções são
+    poucas e visíveis: em Vila Miranda a Distribuição Local perde 2,9 mil embarques por dia útil e a Estrutural
+    ganha 5,6 mil; em Cidade Tiradentes a Distribuição Local perde 2,2 mil e a Articulação ganha 5,0 mil.</li>
+</ul>
+
+<figure>
+  <img src="img/tipo_dia_tipologia_grupo.png" alt="Três mapas bivariados, um por grupo de lote, cruzando a direção do dia útil e a do sábado, com contorno nas zonas em que o domingo não teve alta">
+  <figcaption>Direção do dia útil × direção do sábado em cada grupo de lote, com a mesma legenda da seção 5.</figcaption>
+</figure>
+
+<!-- ================= 7. MAPA INTERATIVO ================= -->
+<h2 id="mapa">7. Mapa interativo</h2>
+
+<p>
+  Os mesmos dados, zona a zona. No canto superior direito escolha o recorte (todas as linhas ou um grupo de lote)
+  e a métrica. O tooltip mostra os embarques por dia dos três tipos de dia nos dois anos.
+</p>
+
+<div class="grade-mapas">
+  <div class="cartao-mapa">
+    <div class="cabecalho">
+      <h3>Dia útil, sábado e domingo por zona</h3>
+      <p>Variação %, variação em embarques por dia, semana típica, contribuições e direção, por recorte. Cerca de 1,5 MB.</p>
+    </div>
+    <div class="palco" id="palco-tipo-dia">
+      <button class="botao primario" id="carregar-tipo-dia">Carregar mapa</button>
+    </div>
+    <div class="acoes">
+      <a class="botao" href="mapa_tipo_dia_zona.html" target="_blank" rel="noopener">Tela inteira ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 8. RESSALVAS ================= -->
+<h2 id="ressalvas">8. Ressalvas</h2>
+
+<ul>
+  <li>A zona é a <strong>de embarque</strong>, estimada pela SPTrans, não a de moradia de quem embarca.</li>
+  <li>Quatro meses por ano (abril, maio, setembro, outubro), não o ano inteiro. O sábado tem menos dias
+    entregues (17 e 11) que o dia útil.</li>
+  <li>A bilhetagem subestima o crescimento do domingo e do dia útil em relação à série oficial (seção 1).</li>
+  <li>O grupo de lote é o dominante da linha em 2023–2024. Tirar as 26 linhas que mudaram de grupo muda as
+    variações por grupo em cerca de 0,2 p.p. no máximo. Os pisos de 100 e 500 embarques por dia, no lugar de 200, mudam as
+    medianas por grupo em menos de 1 p.p.</li>
+  <li>Variações por zona descrevem, não explicam: mudanças de linhas, de itinerário ou de atribuição de zona
+    também movem o dia útil de uma zona. Nada aqui foi relacionado a causas.</li>
+  <li>Os números do texto estão fixos nesta página; as tabelas e figuras saem de
+    <code>05_tipo_dia/compara_tipo_dia_zona_grupo.ipynb</code>.</li>
+</ul>
+
+</main>
+
+</div>
+
+<footer class="rodape">
+  <div class="interno">
+    <p>Voltar ao <a href="index.html">relatório de resultados</a>, aos <a href="mapas.html">mapas interativos</a> ou à <a href="metodologia.html">metodologia</a>.</p>
+    <p>
+      Código e notebooks:
+      <a href="https://github.com/gilandrade/tarifa_zero_sptrans" target="_blank" rel="noopener">github.com/gilandrade/tarifa_zero_sptrans</a>
+    </p>
+  </div>
+</footer>
+
+<script src="tabelas.js"></script>
+<script>
+  document.querySelectorAll("[data-tabela]").forEach(function (el) {
+    var chave = el.getAttribute("data-tabela");
+    var html = (typeof TABELAS !== "undefined") ? TABELAS[chave] : null;
+    if (html) {
+      el.innerHTML = html;
+    } else {
+      el.classList.remove("quadro-tabela");
+      el.className = "tabela-pendente";
+      el.textContent = "Tabela “" + chave + "” ainda não gerada — rode "
+        + "python scripts/gera_tabelas.py na raiz do repositório.";
+    }
+  });
+
+  document.getElementById("carregar-tipo-dia").addEventListener("click", function () {
+    var iframe = document.createElement("iframe");
+    iframe.loading = "lazy";
+    iframe.src = "mapa_tipo_dia_zona.html";
+    iframe.title = "Dia útil, sábado e domingo por zona";
+    var palco = document.getElementById("palco-tipo-dia");
+    palco.innerHTML = "";
+    palco.appendChild(iframe);
+  });
+</script>
+
+<script src="indice.js"></script>
+
+</body>
+</html>

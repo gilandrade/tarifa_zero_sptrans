@@ -26,6 +26,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 DIR_TABELAS_02 = RAIZ / "outputs" / "02" / "tabelas"
 DIR_TABELAS_03 = RAIZ / "outputs" / "03" / "tabelas"
 DIR_TABELAS_04 = RAIZ / "outputs" / "04" / "tabelas"
+DIR_TABELAS_05 = RAIZ / "outputs" / "05" / "tabelas"
 PARQUET_DIAG = RAIZ / "outputs" / "01" / "diag_bases_por_domingo.parquet"
 PARQUET_OFICIAL = RAIZ / "outputs" / "01" / "Dados_Diario_Oficial_2023_2026.parquet"
 SAIDA_JS = RAIZ / "docs" / "tabelas.js"
@@ -439,6 +440,106 @@ registra(Tabela(
     colunas=[
         Coluna("bw", "vizinhas usadas (de 322)", 0),
         Coluna("escala_pct", "% das zonas", 0, destaque=True),
+    ],
+))
+
+
+# ---- 05_tipo_dia/compara_tipo_dia_zona_grupo.ipynb (docs/tipo_dia.html; cada dia pela própria variação) ----
+
+registra(Tabela(
+    chave="tipo_dia_niveis",
+    fonte=DIR_TABELAS_05 / "tipo_dia_niveis.parquet",
+    rotulo_indice="recorte",
+    indice_de="recorte",
+    colunas=[
+        Coluna("util_2023", "dia útil 2023", 0),
+        Coluna("util_2024", "dia útil 2024", 0),
+        Coluna("sabado_2023", "sábado 2023", 0),
+        Coluna("sabado_2024", "sábado 2024", 0),
+        Coluna("domingo_2023", "domingo 2023", 0),
+        Coluna("domingo_2024", "domingo 2024", 0),
+    ],
+))
+
+registra(Tabela(
+    chave="tipo_dia_variacao",
+    fonte=DIR_TABELAS_05 / "tipo_dia_variacao.parquet",
+    rotulo_indice="recorte",
+    indice_de="recorte",
+    colunas=[
+        Coluna("pct_util", "dia útil (%)", 1, destaque=True),
+        Coluna("pct_sabado", "sábado (%)", 1, destaque=True),
+        Coluna("pct_domingo", "domingo (%)", 1, destaque=True),
+        Coluna("abs_util", "dia útil (mil/dia)", 1),
+        Coluna("abs_sabado", "sábado (mil/dia)", 1),
+        Coluna("abs_domingo", "domingo (mil/dia)", 1),
+    ],
+))
+
+registra(Tabela(
+    chave="tipo_dia_semana",
+    fonte=DIR_TABELAS_05 / "tipo_dia_semana.parquet",
+    rotulo_indice="recorte",
+    indice_de="recorte",
+    colunas=[
+        Coluna("pct_semana", "variação da semana (%)", 1, destaque=True),
+        Coluna("contrib_util", "do dia útil ×5 (p.p.)", 2),
+        Coluna("contrib_sabado", "do sábado (p.p.)", 2),
+        Coluna("contrib_domingo", "do domingo (p.p.)", 2),
+        Coluna("perfil_domingo_2023", "domingo na semana, 2023 (%)", 1),
+        Coluna("perfil_domingo_2024", "domingo na semana, 2024 (%)", 1),
+    ],
+))
+
+registra(Tabela(
+    chave="tipo_dia_zona_resumo",
+    fonte=DIR_TABELAS_05 / "tipo_dia_zona_resumo.parquet",
+    rotulo_indice="recorte",
+    indice_de="recorte",
+    colunas=[
+        Coluna("n_zonas", "zonas", 0),
+        Coluna("util_p05", "dia útil p05", 1),
+        Coluna("util_med", "dia útil mediana", 1, destaque=True),
+        Coluna("util_p95", "dia útil p95", 1),
+        Coluna("sabado_med", "sábado mediana", 1, destaque=True),
+        Coluna("domingo_p05", "domingo p05", 1),
+        Coluna("domingo_med", "domingo mediana", 1, destaque=True),
+        Coluna("domingo_p95", "domingo p95", 1),
+        Coluna("semana_med", "semana mediana", 1, destaque=True),
+        Coluna("util_n_queda", "zonas com dia útil em queda", 0),
+        Coluna("semana_n_queda", "zonas com semana em queda", 0),
+    ],
+))
+
+registra(Tabela(
+    chave="tipo_dia_tipologia",
+    fonte=DIR_TABELAS_05 / "tipo_dia_tipologia.parquet",
+    rotulo_indice="recorte",
+    indice_de="recorte",
+    colunas=[
+        Coluna("dia_util", "dia útil", 0, destaque=True),
+        Coluna("n_zonas", "zonas", 0, destaque=True),
+        Coluna("sab_queda", "sábado em queda", 0),
+        Coluna("sab_estável", "sábado estável", 0),
+        Coluna("sab_alta", "sábado em alta", 0),
+        Coluna("dom_queda", "domingo em queda", 0),
+        Coluna("dom_estável", "domingo estável", 0),
+        Coluna("dom_alta", "domingo em alta", 0),
+        Coluna("pct_nivel_util_2023", "% do dia útil de 2023", 1),
+    ],
+))
+
+registra(Tabela(
+    chave="tipo_dia_zonas_util_queda",
+    fonte=DIR_TABELAS_05 / "tipo_dia_zonas_util_queda.parquet",
+    rotulo_indice="zona",
+    indice_de="zona",
+    colunas=[
+        Coluna("util_2023", "dia útil 2023 (embarques/dia)", 0),
+        Coluna("pct_util", "dia útil (%)", 1, destaque=True),
+        Coluna("pct_sabado", "sábado (%)", 1),
+        Coluna("pct_domingo", "domingo (%)", 1),
+        Coluna("pct_semana", "semana (%)", 1, destaque=True),
     ],
 ))
 
