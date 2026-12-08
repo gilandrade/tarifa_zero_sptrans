@@ -214,6 +214,29 @@ Procedimento: uma de cada vez na especificação D, comparando o AIC do erro e d
 filtrado; manter poucas variáveis (a meta-análise mostra que o desenho do modelo explica mais de 40% da variação dos achados).
 Atualizar o site só se uma variável nova mudar a conclusão.
 
+**Triagem feita em 06/11/2026** (branch `analise/residuo-sar`, `diagnostico_residuo_espacial.ipynb`, uma de cada vez na
+especificação D). 8.1 e 8.2 vieram das **tabelas oficiais por zona** da O-D (`Tabelas_Site_OD2023_070225.xlsx`), não do microdado:
+o banco de divulgação só tem quem viajou, então deixaria de fora os domicílios sem viagem; motos ficaram de fora.
+- **Não entram**: autos por domicílio e % de famílias sem auto (8.1: andam com a renda, r 0,65, e só a enfraquecem, sem ganho de
+  AIC); % das viagens de ônibus (8.2: r −0,05 com o resíduo, ΔAIC +2,0 — a hipótese de uso prévio não aparece); estação na zona,
+  linhas que cruzam a zona, % negros, área, razão domingo/dia útil.
+- **Entram como candidatas** (ΔAIC no SAR): empregos por ha (−8,2), população (8.4, −8,0), distância à Praça da Sé (−6,8 no SAR,
+  −9,9 no SEM; a que mais derruba ρ e λ), densidade (8.4, −5,9; enfraquece sem as zonas quase sem moradores), % de viagens
+  coletivas (−3,2). Distância + população: −17 / −18 (SAR / SEM); + % coletivas: −27 nos dois. Com a centralidade no modelo, a
+  renda fica mais negativa.
+- **Acesso ao trilho no lugar da distância à Sé** (a Sé é um ponto arbitrário; decisão de 06/11/2026). A **acessibilidade ao
+  trilho** (Σ exp(−d/1 km) sobre as 198 paradas de Metrô e CPTM) substitui a distância de rede com ΔAIC −10,3 (SAR) / −5,9 (SEM),
+  p = 0,001; com a população, −19,3 / −13,8 (Sé + população: −17,1 / −18,3). Distância à CPTM não explica nada; resíduo médio
+  negativo nas zonas cuja estação mais próxima é da CPTM e positivo nas do metrô, o maior na **L15** (+5,2 / +7,6 p.p.); 11 das 19
+  zonas a até 2 km da L15 são alto-alto no resíduo do SEM, mas não dá para separar a L15 do bloco São Mateus/Sapopemba.
+- **Rede viária e escala**: a acessibilidade pela rede a pé (matriz completa do notebook `09`) ganha da linha reta em todas as
+  escalas testadas (0,5, 0,8, 1, 2 km), e o ganho cresce com a escala; com a população e 2 km pela rede, ΔAIC −25,8 (SAR) /
+  −24,9 (SEM), melhor que Sé + população nos dois. Falta testar escalas acima de 2 km.
+- **Próximo passo**: levar acessibilidade ao trilho pela rede (2 km; no lugar da distância de rede) + população (e, com cuidado, % coletivas — a
+  seleção já foi guiada pelos dados) para `regressao_espacial_sinal.ipynb` como especificação candidata, com a robustez da Seção
+  2b; verificar o que mudou na operação da L15 entre 2023 e 2024; fazer a 8.5 (destinos de domingo no OSM) para a centralidade
+  que sobra no SEM; testar ponderar pela base (heterocedasticidade).
+
 ### 9. ~~Correções da revisão de métodos (06/11/2026)~~ — feito, sem commit
 
 Quatro correções, todas rodadas de ponta a ponta e publicadas em `docs/`:
@@ -234,9 +257,13 @@ Quatro correções, todas rodadas de ponta a ponta e publicadas em `docs/`:
 
 ### 10. Próximos passos registrados (não implementados)
 
-- **Diagnóstico dos erros espaciais do SAR.** Rodar Moran e LISA sobre o resíduo do SAR (e do SEM) e mapear os clusters.
-  Perguntas: onde o modelo erra de forma sistemática (centro, eixos de trilho, periferia); se os clusters coincidem com
-  variáveis que faltam (centralidade, uso do solo, terminais); se a escolha da matriz W muda o padrão.
+- ~~**Diagnóstico dos erros espaciais do SAR.**~~ — feito em 06/11/2026 na branch `analise/residuo-sar`
+  (`04_correlatos/diagnostico_residuo_espacial.ipynb`, com a base O-D do `01_criacao_de_bases/10_cria_base_od2023_zona.ipynb`).
+  Inovações do SAR e do SEM limpas nas cinco W (Moran entre −0,02 e 0,02): a escolha da W não esconde dependência. Cauda direita
+  pesada (o modelo subestima o centro: Ibirapuera, Trianon, República) e heterocedasticidade (erro maior onde a base de domingo é
+  pequena). O componente estruturado (o que as variáveis não explicam) é alto no centro expandido e num bloco do sul (Pedreira,
+  Jardim Miriam) e baixo em manchas do leste, do oeste e, no SEM, do extremo sul e extremo leste. Estação na zona não muda nada.
+  Resultado da triagem de candidatas no item 8.
 - **IC por bootstrap de dias** (possibilidade, decidido não implementar por ora). Reamostrar dias com reposição dentro de
   ano × mês × tipo de dia, 4.000 réplicas, recalculando a estatística inteira (média do mês, média dos meses, variação,
   sinal) a cada réplica. Resultado preliminar na bilhetagem: sinal 24,0 p.p., IC95 de 20,0 a 27,7.
